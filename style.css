@@ -33,7 +33,6 @@
 .art-icon-4 { background-image: var(--img-card-icon-04); }
 .art-icon-5 { background-image: var(--img-card-icon-05); }
 .art-mystery { background-image: var(--img-card-placeholder); }
-.art-gift { background-image: var(--img-advent-gift); opacity: .55; filter: saturate(.6); }
 .card-badge { position: absolute; right: 0; top: 4px; width: 44px; height: 58px; background: var(--img-card-published-badge) center / contain no-repeat; }
 .day-card { transition: transform .25s ease, box-shadow .25s ease; }
 .day-card.published:hover { transform: translateY(-4px); box-shadow: 0 12px 28px #234e6b22; }
@@ -47,6 +46,7 @@
 .day-card h3 { font-family: Georgia, serif; font-size: 21px; font-weight: 500; line-height: 1.35; padding: 0; margin: 0 0 24px; color: #193c51; }
 .author { margin-top: auto; margin-bottom: 17px; }
 .author-name { display: block; font-size: 16px; font-weight: 650; margin-top: 4px; color: #203f54; }
+.available .card-action { margin-top: auto; }
 .card-action { border-top: 1px solid #d5e4ed; padding-top: 12px; font-size: 13px; }
 .card-action a { color: #12628c; text-decoration: none; font-weight: 600; }
 .card-action a:hover { text-decoration: underline; }

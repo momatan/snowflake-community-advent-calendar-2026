@@ -11,7 +11,7 @@ WEB_DIR = Path(__file__).parent / "assets" / "web"
 IMAGES = [
     "winter_village_hero", "hero_snowflake_large", "hero_snowflake_small",
     "card_icon_01", "card_icon_02", "card_icon_03", "card_icon_04", "card_icon_05",
-    "card_placeholder", "card_published_badge", "advent_gift",
+    "card_placeholder", "card_published_badge",
     "divider_ornament", "footer_ornament",
 ]
 

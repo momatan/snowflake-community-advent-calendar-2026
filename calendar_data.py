@@ -39,12 +39,12 @@ def render_card(day, entry, now, year, surprise_mode=False):
     released = is_released(day, year, now)
     url = safe_url(entry.get("url", "")) if reserved and released else ""
     state = "published" if url else "reserved" if reserved else "available"
-    label = "Unwrapped" if url else "Coming soon" if reserved and not released else "On its way" if reserved else "Open day"
-    title = escape(entry.get("title") or "A community story is on its way") if reserved else "Introduce your community"
-    if surprise_mode and reserved and not released:
+    label = "Unwrapped" if url else "Coming soon" if not reserved or not released else "On its way"
+    title = escape(entry.get("title") or "A community story is on its way") if reserved else ""
+    if not reserved or (surprise_mode and not released):
         title = '<span class="surprise-icon" aria-hidden="true">✧</span>A little surprise awaits'
-    name = escape(entry["name"]) if reserved else "Share something with the community"
-    country = escape(entry.get("country") or "Global community") if reserved else "Your country / region"
+    name = escape(entry["name"]) if reserved else ""
+    country = escape(entry.get("country") or "Global community") if reserved else ""
     community_name = escape(entry.get("community", "")) if reserved else ""
     community_html = f'<div class="community-name">{community_name}</div>' if community_name else ""
     if url:
@@ -52,7 +52,9 @@ def render_card(day, entry, now, year, surprise_mode=False):
     elif reserved:
         action = f'<span class="quiet">{"Opens December " + str(day) + " at 10:00 UTC" if not released else "Link coming soon"}</span>'
     else:
-        action = '<span class="quiet">Coming soon</span>'
-    art = f"icon-{(day - 1) % 5 + 1}" if url else "gift" if not reserved else "mystery"
+        action = f'<span class="quiet">{"Opens December " + str(day) + " at 10:00 UTC" if not released else "Stay tuned"}</span>'
+    art = f"icon-{(day - 1) % 5 + 1}" if url else "mystery"
     badge = '<span class="card-badge" aria-hidden="true"></span>' if url else ""
-    return f'''<article class="day-card {state}"><div class="card-top"><span class="day-number">{day:02}</span><span class="state">{label}</span></div><div class="card-art art-{art}" aria-hidden="true">{badge}</div><div class="community"><div class="country">{country}</div>{community_html}</div><h3>{title}</h3><div class="author"><span class="field-label">{'AUTHOR' if reserved else 'GET INVOLVED'}</span><span class="author-name">{name}</span></div><div class="card-action">{action}</div></article>'''
+    community_block = f'<div class="community"><div class="country">{country}</div>{community_html}</div>' if reserved else ""
+    author_block = f'<div class="author"><span class="field-label">AUTHOR</span><span class="author-name">{name}</span></div>' if reserved else ""
+    return f'''<article class="day-card {state}"><div class="card-top"><span class="day-number">{day:02}</span><span class="state">{label}</span></div><div class="card-art art-{art}" aria-hidden="true">{badge}</div>{community_block}<h3>{title}</h3>{author_block}<div class="card-action">{action}</div></article>'''

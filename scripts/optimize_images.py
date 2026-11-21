@@ -22,7 +22,6 @@ JOBS = {
     "card_icon_05": (300, True, 85),
     "card_placeholder": (300, True, 85),
     "card_published_badge": (200, True, 85),
-    "advent_gift": (300, True, 85),
     "divider_ornament": (1200, True, 85),
     "footer_ornament": (900, True, 85),
 }

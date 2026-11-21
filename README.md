@@ -16,7 +16,7 @@ streamlit run streamlit_app.py
 ## Data and modes
 
 - `settings.toml` ships with `sample_data = false`, so the app reads `data/posts.csv`. It contains 25 empty days; fill in `name`, `country`, and the other columns as contributors sign up.
-- Set `sample_data = true` to preview the design with fictional data from `data/sample_posts.csv` (15 contributors, 10 open days). All its URLs are placeholders on example.com.
+- Set `sample_data = true` to preview the design with fictional data from `data/sample_posts.csv` (15 contributors, 10 empty days). All its URLs are placeholders on example.com.
 - With sample data, a `Debug · Preview different dates` section appears at the very bottom of the page. It lets you pick a UTC date and time, e.g. December 10, to see how published cards look. It is never shown when `sample_data = false`.
 - Publication is always decided by the server's current UTC time unless the debug preview is used.
 - Sample day 16 has no URL registered, so it shows `Link coming soon` from its publication time onward.
@@ -61,7 +61,7 @@ Official guide: https://docs.streamlit.io/deploy/streamlit-community-cloud/deplo
 ## Image assets
 
 - The original images are in `assets/images/`, and the WebP versions used by the app are in `assets/web/`. After replacing an original image, run `python scripts/optimize_images.py`.
-- Published cards use `card_icon_01` to `card_icon_05` in day order, with the published badge on top. Reserved cards use `card_placeholder`, and open days use `advent_gift`.
+- Published cards use `card_icon_01` to `card_icon_05` in day order, with the published badge on top. Reserved and open days use `card_placeholder`.
 - Each image is embedded in the page once as a CSS variable (see `images.py`).
 
 ## Testing

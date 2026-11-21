@@ -27,9 +27,8 @@ except (OSError, ValueError) as exc:
     st.stop()
 
 def render_calendar(now):
-    reserved = sum(bool(entry["name"]) for entry in entries.values())
     published = sum(bool(entry["name"] and safe_url(entry["url"]) and is_released(entry["date"].day, YEAR, now)) for entry in entries.values())
-    st.html(f'''<section class="calendar-heading"><div><div class="eyebrow">AROUND THE WORLD, ONE COMMUNITY AT A TIME</div><h2>December {YEAR}</h2></div><div class="calendar-summary">{published} stories unwrapped <span> / </span> {25 - reserved} open days</div></section>''')
+    st.html(f'''<section class="calendar-heading"><div><div class="eyebrow">AROUND THE WORLD, ONE COMMUNITY AT A TIME</div><h2>December {YEAR}</h2></div><div class="calendar-summary">{published} stories unwrapped</div></section>''')
     st.caption("December 1–25 · Links open at 10:00 UTC on their scheduled day. Refresh to see newly opened stories.")
     st.html('<div class="ornament-divider" role="presentation"></div>')
     st.html('<section class="advent-grid" aria-label="December advent calendar">' + "".join(render_card(day, entries.get(day), now, YEAR, settings.get("surprise_mode", False)) for day in range(1, 26)) + '</section>')
