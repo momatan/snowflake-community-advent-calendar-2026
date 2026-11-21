@@ -1,6 +1,6 @@
 # Calendar illustrations
 
-Generated using the built-in image generation tool. These assets have not yet been integrated into the app.
+Generated using the built-in image generation tool. The app uses the web-sized copies in `assets/web/` (generate with `python scripts/optimize_images.py`).
 
 - `winter_village_hero.png`: snowy village header; keep headline over quiet central sky.
 - `advent_gift.png`: transparent gift illustration for unreleased day cards.

@@ -1,35 +1,47 @@
 .hero {
-    position: relative; overflow: hidden; text-align: center;
-    background: linear-gradient(155deg, #163c57, #357895); color: #fff;
-    border-radius: 22px; padding: 48px 24px 115px;
+    position: relative; overflow: hidden; text-align: center; color: #fff;
+    background: linear-gradient(180deg, #163c57cc 0%, #163c5700 55%), var(--img-winter-village-hero) center bottom / cover no-repeat, #163c57;
+    border-radius: 22px; padding: 56px 24px 230px; min-height: 560px;
+    box-shadow: 0 14px 40px #163c5733;
 }
-.hero::before {
-    content: ""; position: absolute; inset: 0; pointer-events: none;
-    background-image: radial-gradient(circle, #fff9 1.5px, transparent 2px), radial-gradient(circle, #fffc 2px, transparent 3px);
-    background-size: 73px 81px, 137px 129px; background-position: 10px 20px, 45px 60px;
-}
-.hero > :not(.snow-landscape) { position: relative; z-index: 1; }
+.hero > * { position: relative; z-index: 1; }
 .eyebrow { font-size: 11px; letter-spacing: 2px; font-weight: 600; }
-.hero .eyebrow { color: #dceff9; }
-.hero h1 { color: #fff; font-family: Georgia, serif; font-size: clamp(36px, 5vw, 68px); line-height: 1.13; font-weight: 400; padding: 18px 0; }
+.hero .eyebrow { color: #dceff9; font-size: 14px; letter-spacing: 2.5px; }
+.hero h1 { color: #fff; font-family: Georgia, serif; font-size: clamp(36px, 5vw, 68px); line-height: 1.13; font-weight: 400; padding: 18px 0; text-shadow: 0 2px 18px #0a203399; }
 .hero h1 em { color: #c7eaf9; font-weight: 400; }
-.hero p { font-size: 16px; line-height: 1.8; color: #f0f7fb; }
-.hero-tag { display: inline-block; margin-top: 18px; border: 1px solid #a8d6e7; background: #194c69; border-radius: 30px; padding: 9px 20px; font-size: 11px; letter-spacing: 1.6px; }
-.hero .hero-star { position: absolute; left: 8%; top: 65px; color: #fff; font-size: 65px; }
-.snow-landscape { position: absolute; bottom: -1px; left: 0; width: 100%; height: 135px; pointer-events: none; }
+.hero p { font-size: 21px; line-height: 1.75; color: #f0f7fb; text-shadow: 0 1px 10px #0a203399; }
+.hero-tag { display: inline-block; margin-top: 18px; border: 1px solid #a8d6e7; background: #194c69cc; border-radius: 30px; padding: 11px 26px; font-size: 14px; letter-spacing: 2px; backdrop-filter: blur(4px); }
+.hero-flake { position: absolute; background-repeat: no-repeat; background-position: center; background-size: contain; pointer-events: none; opacity: .92; }
+.hero-flake-large { right: 7%; top: 40px; width: 150px; height: 150px; background-image: var(--img-hero-snowflake-large); animation: drift 9s ease-in-out infinite; }
+.hero-flake-small { left: 8%; top: 90px; width: 80px; height: 80px; background-image: var(--img-hero-snowflake-small); animation: drift 7s ease-in-out -3s infinite; }
+@keyframes drift { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(10px) rotate(6deg); } }
+@media (prefers-reduced-motion: reduce) { .hero-flake { animation: none; } }
+.ornament-divider { height: 52px; margin: 18px auto 6px; max-width: 760px; background: var(--img-divider-ornament) center / contain no-repeat; }
 .calendar-heading { display: flex; justify-content: space-between; align-items: end; margin-top: 30px; gap: 16px; }
 .calendar-heading h2 { font-family: Georgia, serif; font-size: 36px; font-weight: 400; margin: 8px 0 0; padding: 0; color: #173f55; }
 .calendar-summary { font-size: 13px; color: #4b6778; padding-bottom: 8px; }
 .calendar-summary span { color: #7893a3; padding: 0 8px; }
 .advent-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; margin: 10px 0 30px; }
-.day-card { position: relative; display: flex; flex-direction: column; min-height: 360px; padding: 20px; border: 1px solid #cddfe9; border-top: 4px solid #87bfd9; border-radius: 14px; background: linear-gradient(155deg, #fff 60%, #edf6fb); color: #173f55; box-shadow: 0 5px 18px #234e6b08; overflow-wrap: anywhere; }
+.day-card { position: relative; display: flex; flex-direction: column; min-height: 430px; padding: 20px; border: 1px solid #cddfe9; border-top: 4px solid #87bfd9; border-radius: 14px; background: linear-gradient(155deg, #fff 60%, #edf6fb); color: #173f55; box-shadow: 0 5px 18px #234e6b08; overflow-wrap: anywhere; }
 .day-card.published { border-top-color: #237b94; }
 .day-card.available { border: 1px dashed #99b8ca; border-top: 4px solid #c2d7e3; background: #eaf2f8; }
+.card-art { position: relative; height: 96px; margin: 10px 0 0; background-repeat: no-repeat; background-position: left center; background-size: contain; transition: transform .25s ease; }
+.day-card:hover .card-art { transform: translateY(-3px) rotate(-2deg); }
+.art-icon-1 { background-image: var(--img-card-icon-01); }
+.art-icon-2 { background-image: var(--img-card-icon-02); }
+.art-icon-3 { background-image: var(--img-card-icon-03); }
+.art-icon-4 { background-image: var(--img-card-icon-04); }
+.art-icon-5 { background-image: var(--img-card-icon-05); }
+.art-mystery { background-image: var(--img-card-placeholder); }
+.art-gift { background-image: var(--img-advent-gift); opacity: .55; filter: saturate(.6); }
+.card-badge { position: absolute; right: 0; top: 4px; width: 44px; height: 58px; background: var(--img-card-published-badge) center / contain no-repeat; }
+.day-card { transition: transform .25s ease, box-shadow .25s ease; }
+.day-card.published:hover { transform: translateY(-4px); box-shadow: 0 12px 28px #234e6b22; }
 .card-top { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
 .day-number { font: 32px Georgia, serif; color: #496f84; }
 .state { font-size: 10px; border-radius: 20px; background: #e8f0f6; padding: 5px 8px; color: #365b70; }
 .published .state { background: #d9eee9; color: #256252; }
-.community { margin: 22px 0 17px; }
+.community { margin: 14px 0 14px; }
 .field-label { display: block; font-size: 9px; font-weight: 600; letter-spacing: 1px; color: #526f82; line-height: 1.6; }
 .country { font-size: 24px; font-weight: 750; letter-spacing: -.6px; line-height: 1.2; margin-top: 6px; color: #12628c; }
 .day-card h3 { font-family: Georgia, serif; font-size: 21px; font-weight: 500; line-height: 1.35; padding: 0; margin: 0 0 24px; color: #193c51; }
@@ -42,16 +54,17 @@
 .quiet { color: #526b7b; font-size: 12px; }
 .available .country { color: #526e80; font-size: 21px; }
 .available h3 { color: #506b7d; }
-.calendar-footer { margin-top: 30px; padding: 22px 0; border-top: 1px solid #cddfe9; font-size: 12px; color: #526e80; line-height: 2; }
+.calendar-footer { margin-top: 30px; padding: 22px 0; border-top: 1px solid #cddfe9; font-size: 17px; color: #526e80; line-height: 2; }
 .calendar-footer span { float: right; }
-.calendar-footer small { font-size: 10px; }
+.footer-ornament { height: 40px; margin: -6px auto 10px; max-width: 520px; background: var(--img-footer-ornament) center / contain no-repeat; }
+.calendar-footer small { font-size: 13px; }
 @media(max-width:1200px) { .advent-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
 @media(max-width:650px) {
     .advent-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
     .day-card { padding: 14px; } .country { font-size: 21px; } .day-card h3 { font-size: 19px; }
     .calendar-heading { display: block; } .calendar-summary { margin-top: 12px; }
-    .hero .hero-star { display: none; } .hero { padding: 35px 16px 95px; }
-    .snow-landscape { height: 100px; } .card-top { align-items: start; flex-direction: column; }
+    .hero-flake-large { width: 90px; height: 90px; right: 4%; top: 16px; } .hero-flake-small { display: none; }
+    .hero { padding: 40px 16px 150px; min-height: 0; } .hero p { font-size: 17px; } .hero .eyebrow { font-size: 12px; } .calendar-footer { font-size: 15px; } .card-art { height: 72px; } .day-card { min-height: 0; } .card-top { align-items: start; flex-direction: column; }
     .calendar-footer span { float: none; display: block; }
 }
 @media(max-width:380px) { .advent-grid { grid-template-columns: 1fr; } }
@@ -59,4 +72,3 @@
 .community-name { font-size: 18px; font-weight: 600; color: #365b70; line-height: 1.35; margin-top: 7px; }
 
 .surprise-icon { display: block; font-size: 32px; color: #568caa; margin-bottom: 8px; }
-.surprise-note { display: block; font-family: sans-serif; font-size: 12px; font-weight: 400; line-height: 1.6; color: #526f82; margin-top: 10px; }

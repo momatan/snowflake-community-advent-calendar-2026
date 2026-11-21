@@ -58,6 +58,12 @@ GitHubへの変更反映でアプリも更新されます。認証・データ�
 
 公式手順: https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/deploy
 
+## 画像アセット
+
+- 元画像は `assets/images/`、アプリが読むWebP版は `assets/web/` です。元画像を差し替えたら `python scripts/optimize_images.py` を実行してください。
+- 公開済みカードは `card_icon_01〜05` を日付順に使い、公開バッジを重ねます。準備中は `card_placeholder`、空き枠は `advent_gift` を使います。
+- 画像はCSS変数としてページに1回だけ埋め込んでいます（`images.py`）。
+
 ## 検証
 
 ```bash

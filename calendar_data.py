@@ -36,7 +36,7 @@ def render_card(day, entry, today, year, surprise_mode=False):
     label = "Unwrapped" if url else "Coming soon" if reserved and not released else "On its way" if reserved else "Open day"
     title = escape(entry.get("title") or "A community story is on its way") if reserved else "Introduce your community"
     if surprise_mode and reserved and not released:
-        title = '<span class="surprise-icon" aria-hidden="true">✧</span>A little surprise awaits<span class="surprise-note">Unwrap this community story on December ' + str(day) + ".</span>"
+        title = '<span class="surprise-icon" aria-hidden="true">✧</span>A little surprise awaits'
     name = escape(entry["name"]) if reserved else "Share something with the community"
     country = escape(entry.get("country") or "Global community") if reserved else "Your country / region"
     community_name = escape(entry.get("community", "")) if reserved else ""
@@ -47,4 +47,6 @@ def render_card(day, entry, today, year, surprise_mode=False):
         action = f'<span class="quiet">{"Opens December " + str(day) if not released else "Link coming soon"}</span>'
     else:
         action = '<span class="quiet">Coming soon</span>'
-    return f'''<article class="day-card {state}"><div class="card-top"><span class="day-number">{day:02}</span><span class="state">{label}</span></div><div class="community"><span class="field-label">COMMUNITY · COUNTRY / REGION</span><div class="country">{country}</div>{community_html}</div><h3>{title}</h3><div class="author"><span class="field-label">{'AUTHOR' if reserved else 'GET INVOLVED'}</span><span class="author-name">{name}</span></div><div class="card-action">{action}</div></article>'''
+    art = f"icon-{(day - 1) % 5 + 1}" if url else "gift" if not reserved else "mystery"
+    badge = '<span class="card-badge" aria-hidden="true"></span>' if url else ""
+    return f'''<article class="day-card {state}"><div class="card-top"><span class="day-number">{day:02}</span><span class="state">{label}</span></div><div class="card-art art-{art}" aria-hidden="true">{badge}</div><div class="community"><div class="country">{country}</div>{community_html}</div><h3>{title}</h3><div class="author"><span class="field-label">{'AUTHOR' if reserved else 'GET INVOLVED'}</span><span class="author-name">{name}</span></div><div class="card-action">{action}</div></article>'''
