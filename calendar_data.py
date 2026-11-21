@@ -1,6 +1,6 @@
 """CSV loading and server-side publication rules."""
 import csv
-from datetime import date
+from datetime import date, datetime, timezone
 from html import escape
 from urllib.parse import urlparse
 
@@ -27,10 +27,16 @@ def load_entries(path, year):
     return entries
 
 
-def render_card(day, entry, today, year, surprise_mode=False):
-    publication = date(year, 12, day)
+def is_released(day, year, now):
+    """Use an aware timestamp so publication is independent of server timezone."""
+    if now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("Publication checks require a timezone-aware datetime.")
+    return now >= datetime(year, 12, day, 10, tzinfo=timezone.utc)
+
+
+def render_card(day, entry, now, year, surprise_mode=False):
     reserved = bool(entry and entry.get("name"))
-    released = publication <= today
+    released = is_released(day, year, now)
     url = safe_url(entry.get("url", "")) if reserved and released else ""
     state = "published" if url else "reserved" if reserved else "available"
     label = "Unwrapped" if url else "Coming soon" if reserved and not released else "On its way" if reserved else "Open day"
@@ -44,7 +50,7 @@ def render_card(day, entry, today, year, surprise_mode=False):
     if url:
         action = f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{"Watch video" if entry.get("format") == "video" else "Read story"} <span aria-hidden="true">↗</span></a>'
     elif reserved:
-        action = f'<span class="quiet">{"Opens December " + str(day) if not released else "Link coming soon"}</span>'
+        action = f'<span class="quiet">{"Opens December " + str(day) + " at 10:00 UTC" if not released else "Link coming soon"}</span>'
     else:
         action = '<span class="quiet">Coming soon</span>'
     art = f"icon-{(day - 1) % 5 + 1}" if url else "gift" if not reserved else "mystery"

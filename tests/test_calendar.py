@@ -1,8 +1,8 @@
 import unittest
-from datetime import date
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-from calendar_data import load_entries, render_card
+from calendar_data import is_released, load_entries, render_card
 
 
 class PublicationTests(unittest.TestCase):
@@ -10,20 +10,41 @@ class PublicationTests(unittest.TestCase):
         self.entry = {"name": "Test <person>", "title": "A story", "url": "https://example.com/secret-post", "country": "Japan", "language": "English", "format": "blog"}
 
     def test_future_url_is_not_sent_to_browser(self):
-        html = render_card(2, self.entry, date(2026, 12, 1), 2026)
+        html = render_card(2, self.entry, datetime(2026, 12, 1, 10, tzinfo=timezone.utc), 2026)
         self.assertNotIn(self.entry["url"], html)
         self.assertIn("Opens December 2", html)
 
     def test_url_opens_on_scheduled_date(self):
-        html = render_card(2, self.entry, date(2026, 12, 2), 2026)
+        html = render_card(2, self.entry, datetime(2026, 12, 2, 10, tzinfo=timezone.utc), 2026)
         self.assertIn(self.entry["url"], html)
         self.assertIn("Test &lt;person&gt;", html)
 
     def test_invalid_url_is_not_linked(self):
         self.entry["url"] = "javascript:alert(1)"
-        html = render_card(2, self.entry, date(2026, 12, 2), 2026)
+        html = render_card(2, self.entry, datetime(2026, 12, 2, 10, tzinfo=timezone.utc), 2026)
         self.assertNotIn("javascript:", html)
         self.assertIn("Link coming soon", html)
+
+    def test_hidden_until_exact_publication_time(self):
+        for instant in [datetime(2026, 12, 2, 0, tzinfo=timezone.utc),
+                        datetime(2026, 12, 2, 9, 59, 59, tzinfo=timezone.utc)]:
+            self.assertFalse(is_released(2, 2026, instant))
+            html = render_card(2, self.entry, instant, 2026, surprise_mode=True)
+            self.assertNotIn(self.entry["url"], html)
+            self.assertNotIn(self.entry["title"], html)
+            self.assertIn("10:00 UTC", html)
+        instant = datetime(2026, 12, 2, 10, tzinfo=timezone.utc)
+        self.assertTrue(is_released(2, 2026, instant))
+        html = render_card(2, self.entry, instant, 2026, surprise_mode=True)
+        self.assertIn(self.entry["url"], html)
+        self.assertIn(self.entry["title"], html)
+
+    def test_timezone_conversion(self):
+        jst = timezone(timedelta(hours=9))
+        self.assertFalse(is_released(2, 2026, datetime(2026, 12, 2, 18, 59, tzinfo=jst)))
+        self.assertTrue(is_released(2, 2026, datetime(2026, 12, 2, 19, tzinfo=jst)))
+        with self.assertRaises(ValueError):
+            is_released(2, 2026, datetime(2026, 12, 2, 10))
 
     def test_sample_has_25_unique_days(self):
         entries = load_entries(Path(__file__).parents[1] / "data/sample_posts.csv", 2026)

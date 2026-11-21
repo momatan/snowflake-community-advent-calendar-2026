@@ -1,5 +1,5 @@
 year = 2026
-sample_data = true
+sample_data = false
 # Hide upcoming story titles for an advent-calendar surprise.
 # Set false to show titles before publication again.
 surprise_mode = true
