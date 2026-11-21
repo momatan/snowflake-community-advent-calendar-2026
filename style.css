@@ -42,10 +42,6 @@
 .quiet { color: #526b7b; font-size: 12px; }
 .available .country { color: #526e80; font-size: 21px; }
 .available h3 { color: #506b7d; }
-.join { text-align: center; border-top: 1px solid #cddfe9; padding: 35px 15px 10px; }
-.join > span { font-size: 30px; color: #3e8bac; }
-.join h2 { font: 32px Georgia, serif; color: #173f55; padding: 12px 0; }
-.join p { font-size: 14px; line-height: 1.9; color: #4c697b; }
 .calendar-footer { margin-top: 30px; padding: 22px 0; border-top: 1px solid #cddfe9; font-size: 12px; color: #526e80; line-height: 2; }
 .calendar-footer span { float: right; }
 .calendar-footer small { font-size: 10px; }

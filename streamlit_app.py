@@ -28,16 +28,9 @@ except (OSError, ValueError) as exc:
     st.error(f"The calendar could not be loaded: {exc}")
     st.stop()
 
-signup_url = safe_url(settings.get("signup_url", ""))
 reserved = sum(bool(entry["name"]) for entry in entries.values())
 published = sum(bool(entry["name"] and safe_url(entry["url"]) and entry["date"] <= today) for entry in entries.values())
 st.html(f'''<section class="calendar-heading"><div><div class="eyebrow">AROUND THE WORLD, ONE COMMUNITY AT A TIME</div><h2>December {YEAR}</h2></div><div class="calendar-summary">{published} stories unwrapped <span> / </span> {25 - reserved} open days</div></section>''')
 st.caption("December 1–25 · Links open at 00:00 UTC on their scheduled day. Refresh to see newly opened stories.")
-st.html('<section class="advent-grid" aria-label="December advent calendar">' + "".join(render_card(day, entries.get(day), today, YEAR, signup_url, settings.get("surprise_mode", False)) for day in range(1, 26)) + '</section>')
-st.html('''<section class="join"><span aria-hidden="true">✦</span><h2>Make someone’s December.</h2><p>What makes your local Snowflake community special?<br>Share your meetups, community projects, and the people behind them.<br>Pick an open day in our sign-up sheet and tell your story on your own blog or video channel.</p></section>''')
-if signup_url:
-    st.link_button("Join the calendar ↗", signup_url)
-else:
-    st.caption("Want to contribute? Ask the organizers in the community Slack for the sign-up sheet.")
-st.caption("To change or cancel your day, update the sign-up sheet and let the organizers know in Slack.")
+st.html('<section class="advent-grid" aria-label="December advent calendar">' + "".join(render_card(day, entries.get(day), today, YEAR, settings.get("surprise_mode", False)) for day in range(1, 26)) + '</section>')
 st.html('<footer class="calendar-footer">Made by the community, for the community. <span>Happy sharing & happy holidays. ✧</span><br><small>An independent community initiative. Not an official Snowflake event.</small></footer>')
