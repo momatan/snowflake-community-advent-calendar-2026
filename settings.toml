@@ -1,0 +1,8 @@
+year = 2026
+sample_data = true
+# Paste the shared spreadsheet URL here when ready.
+signup_url = ""
+
+# Hide upcoming story titles for an advent-calendar surprise.
+# Set false to show titles before publication again.
+surprise_mode = true
