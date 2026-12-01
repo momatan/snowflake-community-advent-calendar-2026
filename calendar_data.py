@@ -35,7 +35,7 @@ def is_released(day, year, now):
 
 
 def render_card(day, entry, now, year, surprise_mode=False):
-    reserved = bool(entry and entry.get("name"))
+    reserved = bool(entry and (entry.get("name") or entry.get("country") or entry.get("community")))
     released = is_released(day, year, now)
     url = safe_url(entry.get("url", "")) if reserved and released else ""
     state = "published" if url else "reserved" if reserved else "available"
@@ -58,5 +58,5 @@ def render_card(day, entry, now, year, surprise_mode=False):
     art = f"icon-{(day - 1) % 5 + 1}" if url else "mystery"
     badge = '<span class="card-badge" aria-hidden="true"></span>' if url else ""
     community_block = f'<div class="community"><div class="country">{country}</div>{community_html}</div>' if reserved else ""
-    author_block = f'<div class="author"><span class="field-label">AUTHOR</span><span class="author-name">{name}</span></div>' if reserved else ""
+    author_block = f'<div class="author"><span class="field-label">AUTHOR</span><span class="author-name">{name}</span></div>' if name else ""
     return f'''<article class="day-card {state}"><div class="card-top"><span class="day-number">{day:02}</span><span class="state">{label}</span></div><div class="card-art art-{art}" aria-hidden="true">{badge}</div>{community_block}<h3>{title}</h3>{author_block}<div class="card-action">{action}</div></article>'''
