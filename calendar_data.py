@@ -43,6 +43,8 @@ def render_card(day, entry, now, year, surprise_mode=False):
     title = escape(entry.get("title") or "A community story is on its way") if reserved else ""
     if not reserved or (surprise_mode and not released):
         title = '<span class="surprise-icon" aria-hidden="true">✧</span>A little surprise awaits'
+    if url and not (surprise_mode and not released):
+        title = f'<a class="title-link" href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{title}</a>'
     name = escape(entry["name"]) if reserved else ""
     country = escape(entry.get("country") or "Global community") if reserved else ""
     community_name = escape(entry.get("community", "")) if reserved else ""
