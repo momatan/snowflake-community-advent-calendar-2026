@@ -6,11 +6,11 @@ day,name,country,community,title,url,format
 5,Pascal Pfäffle,Germany,Frankfurt,Meet the Snowflake User Group Frankfurt,https://medium.com/@pascalpfffle/419a56e95189,blog
 6,Toru Hiyama,Japan,SnowVillage,How Ten SnowVillage Members Wrote a Book About Snowflake,https://medium.com/@toru.hiyama/how-ten-snowvillage-members-wrote-a-book-about-snowflake-c573cdfdac8e,blog
 7,Augusto Rosa,Canada,Toronto,DCM Projects and dbt in the Same Account: What Worked and What We Learned,https://medium.com/archetype-consulting/dcm-projects-and-dbt-in-the-same-account-what-worked-and-what-we-learned-cf1ee7978573,blog
-8,Divyansh Saxena,India,Jaipur,"🎛️ coco-groove is a custom CoCo plugin I built with 6 skills (mood, setting, restyle, vibecode, ideas and a main router) 🎼 It writes Strudel live-coding music: short, readable patterns you can tweak line by line ✅ Every track goes through a validator before I see it, so no made-up functions and no broken loops 🔁 ""Make it darker."" ""More drums."" ""Lo-fi version."" It edits only what you ask for The video was made with CoCo too. The visuals are motion-as-code, and the soundtrack is the track it composed.",https://lnkd.in/p/gHFYws2e,blog
+8,Divyansh Saxena,India,Jaipur,coco-groove: Composing Strudel Live-Coding Music with a CoCo Plugin,https://lnkd.in/p/gHFYws2e,blog
 9,Riya Khandelwal,India,Delhi,"Cortex Code v2.0.0: Point at the Bug, Let the Agent Fix It",https://medium.com/@riyukhandelwal/cortex-code-v2-0-0-point-at-the-bug-let-the-agent-fix-it-fcf932f48b93,blog
 10,Sofia Pierini,Germany,Berlin User Group,,,
 11,Miho Kajiya,Japan,SnowVillage,,,
-12,,,,,,
+12,Anastasiia Stefanska,Global,Women on Snowflake,Cortex Agent in Production - Best Practices from the field,https://resheras.github.io/WoS/Cortex%20Agents%20in%20Production/,blog
 13,Riya Khandelwal,India,Delhi,,,
 14,Kazuhiro Mitsuhashi,Japan,SnowVillage,,,
 15,Tobias Krüger,Germany,Hamburg,,,

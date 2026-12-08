@@ -34,15 +34,35 @@ def is_released(day, year, now):
     return now >= datetime(year, 12, day, 10, tzinfo=timezone.utc)
 
 
+TITLE_LIMIT = 70
+ACTION_LABELS = {"video": "Watch video", "slide": "View slides"}
+DEFAULT_ACTION_LABEL = "Read story"
+
+
+def truncate_title(title, limit=TITLE_LIMIT):
+    """Shorten to at most `limit` characters (including the ellipsis), preferring a word boundary."""
+    if len(title) <= limit:
+        return title
+    cut = title[: limit - 1]
+    head, sep, _ = cut.rpartition(" ")
+    if sep and len(head) >= limit // 2:
+        cut = head
+    return cut.rstrip() + "…"
+
+
 def render_card(day, entry, now, year, surprise_mode=False):
     reserved = bool(entry and (entry.get("name") or entry.get("country") or entry.get("community")))
     released = is_released(day, year, now)
     url = safe_url(entry.get("url", "")) if reserved and released else ""
     state = "published" if url else "reserved" if reserved else "available"
     label = "Unwrapped" if url else "Coming soon" if not reserved or not released else "On its way"
-    title = escape(entry.get("title") or "A community story is on its way") if reserved else ""
+    full_title = entry.get("title") or "A community story is on its way"
+    short_title = truncate_title(full_title)
+    title_attr = f' title="{escape(full_title, quote=True)}"' if short_title != full_title else ""
+    title = escape(short_title) if reserved else ""
     if not reserved or (surprise_mode and not released):
         title = '<span class="surprise-icon" aria-hidden="true">✧</span>A little surprise awaits'
+        title_attr = ""
     if url and not (surprise_mode and not released):
         title = f'<a class="title-link" href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{title}</a>'
     name = escape(entry["name"]) if reserved else ""
@@ -50,7 +70,7 @@ def render_card(day, entry, now, year, surprise_mode=False):
     community_name = escape(entry.get("community", "")) if reserved else ""
     community_html = f'<div class="community-name">{community_name}</div>' if community_name else ""
     if url:
-        action = f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{"Watch video" if entry.get("format") == "video" else "Read story"} <span aria-hidden="true">↗</span></a>'
+        action = f'<a href="{escape(url, quote=True)}" target="_blank" rel="noopener noreferrer">{ACTION_LABELS.get(entry.get("format", "").lower(), DEFAULT_ACTION_LABEL)} <span aria-hidden="true">↗</span></a>'
     elif reserved:
         action = f'<span class="quiet">{"Opens December " + str(day) + " at 10:00 UTC" if not released else "Link coming soon"}</span>'
     else:
@@ -59,4 +79,4 @@ def render_card(day, entry, now, year, surprise_mode=False):
     badge = '<span class="card-badge" aria-hidden="true"></span>' if url else ""
     community_block = f'<div class="community"><div class="country">{country}</div>{community_html}</div>' if reserved else ""
     author_block = f'<div class="author"><span class="field-label">AUTHOR</span><span class="author-name">{name}</span></div>' if name else ""
-    return f'''<article class="day-card {state}"><div class="card-top"><span class="day-number">{day:02}</span><span class="state">{label}</span></div><div class="card-art art-{art}" aria-hidden="true">{badge}</div>{community_block}<h3>{title}</h3>{author_block}<div class="card-action">{action}</div></article>'''
+    return f'''<article class="day-card {state}"><div class="card-top"><span class="day-number">{day:02}</span><span class="state">{label}</span></div><div class="card-art art-{art}" aria-hidden="true">{badge}</div>{community_block}<h3{title_attr}>{title}</h3>{author_block}<div class="card-action">{action}</div></article>'''

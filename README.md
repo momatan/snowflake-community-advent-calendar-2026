@@ -36,7 +36,7 @@ CSV columns:
 | community | City or community name (optional), e.g. Boston. May be empty or omitted |
 | title | Post title |
 | url | Post URL. Can be added later. http/https only |
-| format | `blog` or `video` |
+| format | `blog`, `video` or `slide` |
 
 - The city or community name is shown under the country or region. If it is empty, only the country or region is shown. Several communities from the same country can be featured on different days.
 - Name, country or region, and city or community name are shown before publication. The title and URL are unlocked at 10:00 UTC on the scheduled day.
