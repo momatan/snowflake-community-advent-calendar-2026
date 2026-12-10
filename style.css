@@ -75,3 +75,25 @@
 .community-name { font-size: 18px; font-weight: 600; color: #365b70; line-height: 1.35; margin-top: 7px; }
 
 .surprise-icon { display: block; font-size: 32px; color: #568caa; margin-bottom: 8px; }
+
+/* Special double-article day: one grid cell, two compact stories, so the grid never shifts. */
+.day-card.double { padding-bottom: 18px; border-top-color: #b4803a; }
+.day-card.double.published { border-top-color: #b4803a; }
+.double .state { background: #f7ead3; color: #7a5420; }
+.double.published .state { background: #f7ead3; color: #7a5420; }
+.slots { display: flex; flex-direction: column; flex: 1; margin-top: 10px; }
+.slot { display: flex; flex-direction: column; flex: 1 1 auto; padding: 14px 0; border-top: 1px dashed #b9cfdc; }
+.slot:first-child { border-top: 0; padding-top: 0; }
+.slot:last-child { padding-bottom: 0; }
+.slot .community { margin: 0 0 10px; }
+.slot .country { font-size: 22px; margin-top: 0; letter-spacing: -.4px; }
+.slot .community-name { font-size: 16px; margin-top: 2px; }
+.slot h3 { font-size: 19px; line-height: 1.3; margin: 0 0 10px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.slot .surprise-icon { display: inline; font-size: 19px; margin: 0 6px 0 0; }
+.slot .author { margin: auto 0 0; }
+.slot .author-name { font-size: 15px; margin-top: 2px; }
+.slot.available { color: #526e80; }
+@media(max-width:650px) {
+    .slot h3 { font-size: 17px; }
+    .slot .country { font-size: 19px; }
+}
