@@ -2,7 +2,9 @@ import unittest
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
-from calendar_data import is_released, load_entries, render_card, truncate_title
+import tempfile
+
+from calendar_data import is_released, load_entries, render_card, render_day, truncate_title
 
 
 class PublicationTests(unittest.TestCase):
@@ -69,6 +71,52 @@ class PublicationTests(unittest.TestCase):
     def test_sample_has_25_unique_days(self):
         entries = load_entries(Path(__file__).parents[1] / "data/sample_posts.csv", 2026)
         self.assertEqual(set(entries), set(range(1, 26)))
+
+    def test_double_day_renders_one_card_with_two_slots(self):
+        now = datetime(2026, 12, 5, 10, tzinfo=timezone.utc)
+        second = dict(self.entry, name="Other", url="https://example.com/second")
+        html = render_day(5, [self.entry, second], now, 2026)
+        self.assertEqual(html.count("<article"), 1)
+        self.assertEqual(html.count('class="slot '), 2)
+        self.assertIn("2/2 unwrapped", html)
+        self.assertNotIn("Read story", html)
+        self.assertIn(self.entry["url"], html)
+        self.assertIn("https://example.com/second", html)
+
+    def test_double_day_truncates_titles_at_60(self):
+        now = datetime(2026, 12, 5, 10, tzinfo=timezone.utc)
+        long = dict(self.entry, title="word " * 30)
+        single = render_day(5, [long], now, 2026)
+        double = render_day(5, [long, long], now, 2026)
+        self.assertIn(truncate_title("word " * 30, 70), single)
+        self.assertIn(truncate_title("word " * 30, 60), double)
+        self.assertNotIn(truncate_title("word " * 30, 70), double)
+
+    def test_double_day_hides_unreleased_urls(self):
+        now = datetime(2026, 12, 5, 9, 59, tzinfo=timezone.utc)
+        second = dict(self.entry, url="https://example.com/second")
+        html = render_day(5, [self.entry, second], now, 2026, surprise_mode=True)
+        self.assertNotIn("example.com", html)
+        self.assertNotIn(self.entry["title"], html)
+        self.assertIn("Double day", html)
+        self.assertNotIn("10:00 UTC", html)
+
+    def test_single_and_empty_days_use_normal_card(self):
+        now = datetime(2026, 12, 5, 10, tzinfo=timezone.utc)
+        self.assertEqual(render_day(5, [self.entry], now, 2026), render_card(5, self.entry, now, 2026))
+        self.assertIn("day-card available", render_day(5, [], now, 2026))
+        self.assertNotIn("double", render_day(5, [self.entry], now, 2026))
+
+    def test_load_entries_allows_two_per_day_but_not_three(self):
+        header = "day,name,country,title,url,format\n"
+        row = "3,A,Japan,T,https://example.com,blog\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "posts.csv"
+            path.write_text(header + row * 2, encoding="utf-8")
+            self.assertEqual(len(load_entries(path, 2026)[3]), 2)
+            path.write_text(header + row * 3, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_entries(path, 2026)
 
 
 if __name__ == "__main__":

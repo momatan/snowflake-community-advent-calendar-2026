@@ -21,6 +21,10 @@ streamlit run streamlit_app.py
 - Publication is always decided by the server's current UTC time unless the debug preview is used.
 - Sample day 16 has no URL registered, so it shows `Link coming soon` from its publication time onward.
 
+## Special double-article days
+
+Add two rows with the same `day` to publish two stories on one date. The day renders as a single card of the normal size with two compact story slots, so the grid layout does not shift. A third row for the same day is rejected. Sample days 5 and 20 show this.
+
 ## Updating the calendar
 
 1. Edit `data/posts.csv` (UTF-8). Use `data/sample_posts.csv` as a reference for the format.
@@ -30,7 +34,7 @@ CSV columns:
 
 | Column | Description |
 |---|---|
-| day | Day of the month, 1 to 25. Must be unique |
+| day | Day of the month, 1 to 25. Up to two rows may share a day (special double-article day) |
 | name | Display name. If empty, the day is treated as open |
 | country | Country or region |
 | community | City or community name (optional), e.g. Boston. May be empty or omitted |
