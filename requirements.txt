@@ -1,1 +1,2 @@
 streamlit==1.67.0
+streamlit-rerun-bear==0.1.0

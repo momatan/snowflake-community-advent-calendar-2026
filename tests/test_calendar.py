@@ -4,7 +4,7 @@ from pathlib import Path
 
 import tempfile
 
-from calendar_data import is_released, load_entries, render_card, render_day, render_list, truncate_title
+from calendar_data import is_released, load_entries, render_card, render_day, render_grid, render_list, truncate_title
 
 
 class PublicationTests(unittest.TestCase):
@@ -117,6 +117,36 @@ class PublicationTests(unittest.TestCase):
             path.write_text(header + row * 3, encoding="utf-8")
             with self.assertRaises(ValueError):
                 load_entries(path, 2026)
+
+    def test_day_25_allows_three_entries_but_not_four(self):
+        header = "day,name,country,title,url,format\n"
+        row = "25,A,Japan,T,https://example.com,blog\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "posts.csv"
+            path.write_text(header + row * 3, encoding="utf-8")
+            self.assertEqual(len(load_entries(path, 2026)[25]), 3)
+            path.write_text(header + row * 4, encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_entries(path, 2026)
+
+    def test_finale_renders_one_to_three_stories(self):
+        now = datetime(2026, 12, 25, 10, tzinfo=timezone.utc)
+        for count in (1, 2, 3):
+            html = render_day(25, [self.entry] * count, now, 2026)
+            self.assertIn(f"finale-stories count-{count}", html)
+            self.assertEqual(html.count('class="finale-story '), count)
+
+    def test_finale_hides_unreleased_urls_and_titles(self):
+        now = datetime(2026, 12, 25, 9, 59, tzinfo=timezone.utc)
+        html = render_day(25, [self.entry] * 3, now, 2026, surprise_mode=True)
+        self.assertNotIn("example.com", html)
+        self.assertNotIn(self.entry["title"], html)
+
+    def test_grid_keeps_days_21_to_24_together_before_the_finale(self):
+        html = render_grid(2026, {}, datetime(2026, 12, 1, tzinfo=timezone.utc))
+        week = html.split('<div class="final-week">')[1].split('<article class="finale">')[0]
+        self.assertEqual(week.count("<article"), 4)
+        self.assertEqual(html.count("<article"), 25)
 
     def test_list_view_has_one_row_per_day_and_both_stories_of_double_day(self):
         now = datetime(2026, 12, 5, 10, tzinfo=timezone.utc)

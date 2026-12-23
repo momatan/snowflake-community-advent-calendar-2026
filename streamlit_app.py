@@ -3,8 +3,9 @@ from pathlib import Path
 import tomllib
 
 import streamlit as st
+from streamlit_rerun_bear import streamlit_rerun_bear
 
-from calendar_data import is_released, load_entries, render_day, render_list, safe_url
+from calendar_data import is_released, load_entries, render_grid, render_list, safe_url
 from images import image_css
 
 ROOT = Path(__file__).parent
@@ -36,7 +37,7 @@ def render_calendar(now):
     if view == "List":
         st.html(render_list(YEAR, entries, now, surprise))
         return
-    st.html('<section class="advent-grid" aria-label="December advent calendar">' + "".join(render_day(day, entries.get(day), now, YEAR, surprise) for day in range(1, 26)) + '</section>')
+    st.html(render_grid(YEAR, entries, now, surprise))
 
 
 st.html('<footer class="calendar-footer"><div class="footer-ornament" role="presentation"></div>Made by the community, for the community. <span>Happy sharing & happy holidays. ✧</span><br><small>An independent community initiative. Not an official Snowflake event.</small></footer>')
@@ -51,3 +52,6 @@ if sample:
 
 with calendar_area:
     render_calendar(now)
+
+# A polar bear runs along the bottom of the screen on every rerun (https://github.com/gussan-me/streamlit_rerun_bear, MIT).
+streamlit_rerun_bear()
