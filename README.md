@@ -23,7 +23,11 @@ streamlit run streamlit_app.py
 
 ## Special double-article days
 
-Add two rows with the same `day` to publish two stories on one date. The day renders as a single card of the normal size with two compact story slots, so the grid layout does not shift. A third row for the same day is rejected. Sample days 5 and 20 show this.
+Add two rows with the same `day` to publish two stories on one date. The day renders as a single card of the normal size with two compact story slots, so the grid layout does not shift. A third row for the same day is rejected, except on day 25. Sample days 5 and 20 show this.
+
+## Grand finale (day 25)
+
+December 25 is shown as a full-width row below days 21-24 and accepts up to three rows, placed side by side (stacked on narrow screens). One or two rows also work.
 
 ## Updating the calendar
 
@@ -34,7 +38,7 @@ CSV columns:
 
 | Column | Description |
 |---|---|
-| day | Day of the month, 1 to 25. Up to two rows may share a day (special double-article day) |
+| day | Day of the month, 1 to 25. Up to two rows may share a day (special double-article day), and up to three on day 25 |
 | name | Display name. If empty, the day is treated as open |
 | country | Country or region |
 | community | City or community name (optional), e.g. Boston. May be empty or omitted |
@@ -67,6 +71,10 @@ Official guide: https://docs.streamlit.io/deploy/streamlit-community-cloud/deplo
 - The original images are in `assets/images/`, and the WebP versions used by the app are in `assets/web/`. After replacing an original image, run `python scripts/optimize_images.py`.
 - Published cards use `card_icon_01` to `card_icon_05` in day order, with the published badge on top. Reserved and open days use `card_placeholder`.
 - Each image is embedded in the page once as a CSS variable (see `images.py`).
+
+## Polar bear
+
+On every rerun (first load, switching Cards / List) a polar bear runs along the bottom of the screen. It comes from [streamlit-rerun-bear](https://github.com/gussan-me/streamlit_rerun_bear) (MIT). Remove the `streamlit_rerun_bear()` call in `streamlit_app.py` to turn it off.
 
 ## Testing
 

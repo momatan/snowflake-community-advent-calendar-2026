@@ -12,10 +12,12 @@ def safe_url(value):
 
 
 MAX_PER_DAY = 2
+FINAL_DAY = 25
+FINAL_DAY_MAX = 3  # the grand finale has a full-width row of its own
 
 
 def load_entries(path, year):
-    """Return {day: [entry, ...]}. A day with two rows is a special double-article day."""
+    """Return {day: [entry, ...]}. A day with several rows is a special multi-article day."""
     entries = {}
     with open(path, encoding="utf-8-sig", newline="") as source:
         reader = csv.DictReader(source)
@@ -26,8 +28,9 @@ def load_entries(path, year):
             day = int(row["day"])
             if not 1 <= day <= 25:
                 raise ValueError("Each day must be between 1 and 25.")
-            if len(entries.get(day, [])) >= MAX_PER_DAY:
-                raise ValueError(f"Day {day} has more than {MAX_PER_DAY} entries.")
+            limit = FINAL_DAY_MAX if day == FINAL_DAY else MAX_PER_DAY
+            if len(entries.get(day, [])) >= limit:
+                raise ValueError(f"Day {day} has more than {limit} entries.")
             entry = {key: (value or "").strip() for key, value in row.items()}
             entry["date"] = date(year, 12, day)
             entries.setdefault(day, []).append(entry)
@@ -115,12 +118,38 @@ def render_double_card(day, entries, now, year, surprise_mode=False):
     return f'''<article class="day-card double {state}"><div class="card-top"><span class="day-number">{day:02}</span><span class="state">{label}</span></div><div class="slots">{slots}</div></article>'''
 
 
+def render_finale(entries, now, year, surprise_mode=False):
+    """Full-width December 25: one to three stories side by side."""
+    views = [_entry_view(FINAL_DAY, entry, now, year, surprise_mode) for entry in entries or [None]]
+    unwrapped = sum(v["state"] == "published" for v in views)
+    if unwrapped:
+        label = f"{unwrapped}/{len(views)} unwrapped" if len(views) > 1 else "Unwrapped"
+    else:
+        label = views[0]["label"]
+    stories = "".join(
+        f'''<div class="finale-story {v["state"]}"><div class="card-art art-{f"icon-{i % 5 + 1}" if v["url"] else "mystery"}" aria-hidden="true"></div>{v["community_block"]}<h3{v["title_attr"]}>{v["title"]}</h3>{v["author_block"]}<div class="card-action">{v["action"]}</div></div>'''
+        for i, v in enumerate(views)
+    )
+    return f'''<article class="finale"><div class="finale-head"><span class="finale-number">{FINAL_DAY}</span><div><div class="eyebrow">CHRISTMAS DAY</div><h2>Grand Finale</h2></div><span class="finale-state">{label}</span></div><div class="finale-stories count-{len(views)}">{stories}</div></article>'''
+
+
 def render_day(day, entries, now, year, surprise_mode=False):
-    """Pick the card layout for a day: empty/single use the normal card, two entries use the double card."""
+    """Pick the card layout for a day: the finale on December 25, otherwise the normal or the double card."""
     entries = entries or []
+    if day == FINAL_DAY:
+        return render_finale(entries, now, year, surprise_mode)
     if len(entries) > 1:
         return render_double_card(day, entries, now, year, surprise_mode)
     return render_card(day, entries[0] if entries else None, now, year, surprise_mode)
+
+
+def render_grid(year, entries, now, surprise_mode=False):
+    """Days 1-20 in the grid, days 21-24 on a row of their own, then the finale."""
+    def cards(days):
+        return "".join(render_day(day, entries.get(day), now, year, surprise_mode) for day in days)
+
+    return (f'<section class="advent-grid" aria-label="December advent calendar">{cards(range(1, 21))}'
+            f'<div class="final-week">{cards(range(21, FINAL_DAY))}</div>{cards([FINAL_DAY])}</section>')
 
 
 def story_items(day, day_entries, now, year, surprise_mode=False):

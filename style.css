@@ -61,7 +61,9 @@
 .calendar-footer span { float: right; }
 .footer-ornament { height: 40px; margin: -6px auto 10px; max-width: 520px; background: var(--img-footer-ornament) center / contain no-repeat; }
 .calendar-footer small { font-size: 13px; }
-@media(max-width:1200px) { .advent-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+/* Days 21-24 share one row on wide screens; narrower screens let them flow with the rest (24 cards fill 3, 2 or 1 columns evenly). */
+.final-week { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: inherit; }
+@media(max-width:1200px) { .advent-grid { grid-template-columns: repeat(3,minmax(0,1fr)); } .final-week { display: contents; } }
 @media(max-width:650px) {
     .advent-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
     .day-card { padding: 14px; } .country { font-size: 21px; } .day-card h3 { font-size: 19px; }
@@ -133,4 +135,27 @@
     .row-stories { grid-template-columns: 1fr; gap: 14px; }
     .row-item + .row-item { border-top: 1px dashed #b9cfdc; padding-top: 14px; }
     .row-title { font-size: 19px; }
+}
+
+/* December 25: a full-width row for up to three stories, styled close to the other days. */
+.finale { grid-column: 1 / -1; padding: 16px; border-radius: 14px; border: 1px solid #cddfe9; border-top: 4px solid #b4803a; background: #edf5fa; color: #173f55; box-shadow: 0 5px 18px #234e6b08; overflow-wrap: anywhere; }
+.finale-head { display: flex; align-items: center; gap: 14px; margin: 0 4px 12px; }
+.finale-number { font: 32px Georgia, serif; color: #496f84; }
+.finale .eyebrow { color: #526f82; font-size: 9px; letter-spacing: 1px; }
+.finale h2 { font-family: Georgia, serif; font-size: 22px; font-weight: 400; margin: 0; padding: 0; color: #173f55; }
+.finale-state { margin-left: auto; font-size: 10px; border-radius: 20px; background: #f7ead3; color: #7a5420; padding: 5px 8px; }
+.finale-stories { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.finale-stories.count-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.finale-stories.count-1 { grid-template-columns: minmax(0, 1fr); }
+.finale-story { display: flex; flex-direction: column; padding: 20px; border: 1px solid #cddfe9; border-radius: 12px; background: linear-gradient(155deg, #fff 60%, #edf6fb); }
+.finale-story .card-art { margin: 0; }
+.finale-story h3 { font-family: Georgia, serif; font-size: 21px; font-weight: 500; line-height: 1.35; padding: 0; margin: 0 0 24px; color: #193c51; }
+.finale-story h3 .title-link { color: inherit; text-decoration: none; }
+.finale-story h3 .title-link:hover { color: #12628c; text-decoration: underline; text-underline-offset: 4px; }
+.finale-story h3 .title-link:focus-visible { outline: 2px solid #12628c; outline-offset: 4px; }
+.finale-story .card-action { margin-top: auto; }
+.finale-story .author + .card-action { margin-top: 0; }
+@media(max-width:900px) {
+    .finale { padding: 12px; }
+    .finale-stories, .finale-stories.count-2 { grid-template-columns: minmax(0, 1fr); }
 }
