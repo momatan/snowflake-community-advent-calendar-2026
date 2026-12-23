@@ -14,7 +14,7 @@ day,name,country,community,title,url,format
 13,Riya Khandelwal,India,Delhi,I Cut My Snowflake AI Bill by 76% by Moving One Line,https://medium.com/@riyukhandelwal/i-cut-my-snowflake-ai-bill-by-76-by-moving-one-line-4c87d222cd91,blog
 14,Kazuhiro Mitsuhashi,Japan,SnowVillage,"Implementing Data Contracts with ODCS and dbt: Write the Contract, Generate the dbt Models",https://dev.to/kaz3284/implementing-data-contracts-with-odcs-and-dbt-write-the-contract-generate-the-dbt-models-kh0,blog
 15,Tobias Krüger,Germany,Hamburg,The current landscape of SnowPro Certifications,https://medium.com/@tobias.krueger_32683/the-current-landscape-of-snowpro-certifications-my-path-in-it-and-how-i-would-approach-them-d8e065098038,blog
-16,Madhivanan Anbalagan,Canada,Calgary,,,
+16,Kohei Komiyama,Japan,SnowVillage,Getting Serious About Chatbots on Snowflake,https://medium.com/@komiyamaremix/db8b3c1cc2af,blog
 17,Serge Gershkovich,Spain,Mallorca,The Fast and the Spurious: Taming Semantic Drift,https://medium.com/snowflake/the-fast-and-the-spurious-taming-semantic-drift-a09a0a66735d,blog
 17,Vikneshwara R B,India,Coimbatore,"Query Databricks Lakeflow Pipeline Tables from Snowflake, Without Copying Data",https://medium.com/snowflake/query-databricks-lakeflow-pipeline-tables-from-snowflake-without-copying-data-dde301ede202,blog
 18,Sofia Pierini,Germany,Berlin User Group,Does Berlin Really Need Another Hackathon? Nope. It Needs a CocoThon!,https://lnkd.in/p/dDneng-Z,blog
